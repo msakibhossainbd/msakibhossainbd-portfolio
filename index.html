@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Sakib Hossain | SQA, Accessibility and HCI</title>
+<meta name="description" content="Portfolio of M. Sakib Hossain: software quality assurance, accessibility testing and HCI research.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8fa;--card:#fff;--ink:#14213d;--muted:#46536b;--line:#c9d3df;--accent:#08665d;--on:#fff;--feature:#14213d;--fink:#fff;--fmuted:#cdd8ea;--dot:#c3cfdc}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1726;--card:#172235;--ink:#eef3fb;--muted:#b6c3d8;--line:#34445f;--accent:#62d2c3;--on:#08201d;--feature:#203558;--dot:#26344d}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.17;pointer-events:none}
+.wrap{max-width:1080px;margin:auto;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;margin-bottom:16px}
+button,a{font:inherit;color:var(--accent)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d97900;outline-offset:3px}
+nav button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.hero{display:flex;gap:28px;align-items:center;margin-bottom:16px}
+.photo{width:152px;height:152px;flex:none;border-radius:50%;border:4px solid var(--accent);object-fit:cover;display:grid;place-items:center;font-size:2.4rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 8px}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:56ch}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:12px 22px;font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;grid-column:span 2}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:1.25rem;line-height:1.3;margin:0 0 8px}
+.card h2 button{background:none;border:0;padding:0;text-align:left;font-weight:700;color:inherit}
+.card h2 button::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card p{margin:0;color:var(--muted)}
+.feature{grid-column:span 4;grid-row:span 2;background:var(--feature);color:var(--fink);padding:32px}
+.feature h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.feature p,.feature ul{color:var(--fmuted)}
+.feature ul{list-style:none;padding:0}
+.feature li::before{content:"☑ ";color:#7ee0d2}
+.more{display:block;margin-top:14px;font-weight:700;text-decoration:underline}
+dialog{width:min(680px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,20,.7)}
+.head{position:sticky;top:0;display:flex;justify-content:space-between;gap:16px;align-items:start;background:var(--card);padding:18px 24px;border-bottom:1px solid var(--line)}
+.head h2{margin:0;font-size:1.35rem;line-height:1.3}
+.head button{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.body{padding:8px 24px 24px;overflow-wrap:anywhere}
+iframe{width:100%;height:380px;border:1px solid var(--line);margin-top:16px}
+footer{padding:24px 0;color:var(--muted);text-align:center}
+@media(max-width:760px){.hero{flex-direction:column;text-align:center}.grid{grid-template-columns:1fr}.card,.feature{grid-column:auto;grid-row:auto}}
+.hero,.card{box-shadow:0 2px 4px rgba(20,33,61,.06),0 12px 28px -14px rgba(20,33,61,.28);transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:0 4px 8px rgba(20,33,61,.08),0 22px 40px -16px rgba(20,33,61,.4)}
+.reveal{opacity:0;translate:0 28px}
+.reveal:focus-within{opacity:1;translate:none}
+div.photo{background:var(--accent);color:var(--on)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <nav id="menu" aria-label="Portfolio sections"></nav>
+  <main>
+    <header class="hero" id="hero"></header>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="head"><h2 id="mTitle"></h2><button type="button" id="close">Close</button></div>
+  <div class="body" id="mBody"></div>
+</dialog>
+
+<script>
+/* ===== EDIT YOUR PORTFOLIO HERE =====
+   1. Put profile.jpg and cv.pdf in the same folder as this file.
+   2. Fill in the "" fields. Empty links and phone stay hidden.
+   3. Add updates to customNotes: ["First note", "Second note"]
+   4. Cards: "title", "summary" (on the card), "details" (in the popup).
+      In details, a plain string is a paragraph; an array is a bullet list.
+   5. Keep the quotes and commas. A missing comma will blank the page.
+===================================== */
+const PORTFOLIO_DATA = {
+  name: "M. Sakib Hossain",
+  tagline: "Software quality assurance and computer science. I test software so that people with disabilities can use it safely.",
+  photo: "./profile.jpg",
+  cv: "./cv.pdf",
+  linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
+  github: "",     // e.g. "https://github.com/your-name"
+  upwork: "",
+  email: "",
+  phone: "",      // optional
+  customNotes: [],
+  cards: [
+    { id: "research", menu: "Research", featured: true,
+      title: "Is generative AI safe and usable for people with disabilities?",
+      summary: "My B.Sc. thesis in HCI and Gen-AI safety, testing AI interfaces from a disability user’s perspective.",
+      highlights: ["Manual, HCI-oriented test cases", "WCAG accessibility barriers", "ChatGPT, Gemini and Claude"],
+      details: [
+        "Thesis: “Evaluating User Safety and Accessibility in Generative AI Interfaces for Users with Disabilities: A Manual SQA Testing Approach”. Rabindra Maitree University, 2026.",
+        "I used manual SQA testing to evaluate generative AI interfaces, including ChatGPT, Gemini and Claude, from the perspective of users with disabilities.",
+        ["HCI-oriented manual test cases", "Identification of barriers against WCAG", "User safety as well as accessibility"],
+        "Upcoming: research papers and articles based on this work are planned.",
+        "Long-term direction: computer science, SQA, and HCI and AI safety."
+      ] },
+    { id: "sqa", menu: "Testing", title: "SQA and manual testing",
+      summary: "Software Quality Assurance Engineer with around one year of manual testing experience.",
+      details: ["Software Quality Assurance Engineer, SM IT Solution, Kushtia.",
+        "Around one year of experience in manual testing.",
+        "Special emphasis: disability-focused accessibility testing (WCAG) and Human-Computer Interaction."] },
+    { id: "education", menu: "Education", title: "Education and leadership",
+      summary: "Computer science from school to B.Sc. Organised my university’s first programming contest.",
+      details: [["B.Sc. in CSE (English medium), Rabindra Maitree University, 2026", "HSC, with computer science", "SSC, with computer science"],
+        "I planned and organised the first ever programming contest at my university."] },
+    { id: "photo", menu: "Photography", title: "Photography",
+      summary: "Wedding photographer at Captured Moments (2020).",
+      details: ["Wedding photographer at Captured Moments, 2020.", "Focus on composition and lighting."] },
+    { id: "community", menu: "Community", title: "Kushtia Bicycle Stunterz",
+      summary: "KBSZ member since 2016: events and stunts.",
+      details: ["Part of Kushtia Bicycle Stunterz (KBSZ) since 2016.", "Event organisation and bicycle stunts."] },
+    { id: "links", menu: "Contact and CV", title: "Links, CV and updates",
+      summary: "Profiles, contact details, my CV and recent notes.", details: [] }
+  ]
+};
+
+/* ===== Page code (no edits needed below) ===== */
+const D = PORTFOLIO_DATA, $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(Boolean));
+  return n;
+}
+const list = items => el("ul", {}, ...items.map(t => el("li", { textContent: t })));
+const link = (text, href, extra = {}) => el("a", { textContent: text, href, target: "_blank", rel: "noopener", ...extra });
+let opener;
+
+function openCard(card, from) {
+  opener = from;
+  $("mTitle").textContent = card.title;
+  const body = $("mBody");
+  body.replaceChildren(...card.details.map(d => Array.isArray(d) ? list(d) : el("p", { textContent: d })));
+  if (card.id === "links") {
+    const items = [
+      ["LinkedIn", D.linkedin], ["GitHub", D.github], ["Upwork", D.upwork],
+      ["Email: " + D.email, D.email && "mailto:" + D.email],
+      ["Phone: " + D.phone, D.phone && "tel:" + D.phone.replace(/\s/g, "")]
+    ].filter(i => i[1]);
+    body.append(el("h3", { textContent: "Contact" }),
+      items.length ? el("ul", {}, ...items.map(i => el("li", {}, link(...i)))) : el("p", { textContent: "Contact links are being added." }),
+      el("h3", { textContent: "Curriculum vitae" }),
+      el("p", {}, link("Open CV in a new tab", D.cv), " | ", link("Download CV", D.cv, { download: "M-Sakib-Hossain-CV.pdf" })),
+      el("iframe", { src: D.cv, title: "CV preview" }),
+      el("h3", { textContent: "Additional notes and updates" }),
+      D.customNotes.length ? list(D.customNotes) : el("p", { textContent: "No new updates yet." }));
+  }
+  $("modal").showModal();
+  $("modal").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  $("close").focus();
+}
+
+const links = D.cards.find(c => c.id === "links");
+const photo = el("img", { className: "photo", src: D.photo, alt: "Portrait of " + D.name });
+photo.onerror = () => photo.replaceWith(el("div", { className: "photo", textContent: "SH", role: "img", ariaLabel: D.name }));
+const cvBtn = el("button", { type: "button", className: "btn", textContent: "View / Download CV" });
+cvBtn.onclick = () => openCard(links, cvBtn);
+$("hero").append(photo, el("div", {}, el("h1", { textContent: D.name }), el("p", { textContent: D.tagline }), cvBtn));
+
+D.cards.forEach(card => {
+  const nav = el("button", { type: "button", textContent: card.menu });
+  nav.onclick = () => openCard(card, nav);
+  $("menu").append(nav);
+  const title = el("button", { type: "button", textContent: card.title, ariaHasPopup: "dialog" });
+  title.onclick = () => openCard(card, title);
+  $("grid").append(el("article", { className: card.featured ? "card feature" : "card" },
+    el("h2", {}, title), el("p", { textContent: card.summary }),
+    card.highlights && list(card.highlights),
+    card.featured && el("span", { className: "more", textContent: "Read about the research", ariaHidden: "true" })));
+});
+$("foot").textContent = "© " + new Date().getFullYear() + " " + D.name;
+
+const modal = $("modal");
+$("close").onclick = () => modal.close();           // Esc also closes <dialog>
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+modal.onclose = () => { document.body.style.overflow = ""; opener?.focus(); };
+modal.onkeydown = e => {                             // keep Tab inside the popup
+  if (e.key !== "Tab") return;
+  const f = modal.querySelectorAll("button, a[href], iframe");
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+};
+
+/* ===== Motion: background, parallax, card reveal ===== */
+const canvas = $("bg"), ctx = canvas.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const glyphs = ["{ }", "✓", "[TC]", "</>", "☑", "( )"];
+let W, H, nodes = [], color, frame, last = 0, paused = false;
+let mx = 0, my = 0, px = 0, py = 0;
+const moving = () => !paused && !reduce.matches;
+
+function setup() {
+  const r = window.devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * r; canvas.height = H * r;
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  const count = Math.min(60, Math.round(W * H / 20000));
+  nodes = Array.from({ length: count }, (_, i) => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 12,   // pixels per second
+    z: .3 + Math.random() * .7,                                      // depth
+    g: i % 4 === 0 ? glyphs[(i / 4) % glyphs.length] : ""
+  }));
+}
+const wrap = (v, max) => ((v % max) + max) % max;
+
+function draw(dt = 0) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.font = "18px monospace";
+  px += (mx - px) * .05; py += (my - py) * .05;
+  const scroll = reduce.matches ? 0 : scrollY;
+  const pts = nodes.map(n => {
+    n.x = wrap(n.x + n.vx * dt, W); n.y = wrap(n.y + n.vy * dt, H);
+    return { x: n.x + px * n.z * 24, y: wrap(n.y + py * n.z * 24 - scroll * n.z * .25, H), g: n.g };
+  });
+  pts.forEach((a, i) => {
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(a.x - pts[j].x, a.y - pts[j].y);
+      if (d < 140) {
+        ctx.globalAlpha = 1 - d / 140;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (a.g) ctx.fillText(a.g, a.x, a.y);
+    else { ctx.beginPath(); ctx.arc(a.x, a.y, 2.5, 0, 7); ctx.fill(); }
+  });
+  document.body.style.backgroundPositionY = -scroll * .1 + "px";
+}
+function loop(t) {
+  draw(Math.min((t - last) / 1000, .05)); last = t;
+  frame = requestAnimationFrame(loop);
+}
+
+const cards = document.querySelectorAll(".hero, .card");
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.remove("reveal"); observer.unobserve(e.target); }
+}), { threshold: .12 });
+if (!reduce.matches) cards.forEach(c => { c.classList.add("reveal"); observer.observe(c); });
+
+// Visible pause control: WCAG 2.2.2 (Pause, Stop, Hide)
+const toggle = el("button", { type: "button" });
+$("menu").append(toggle);
+function sync() {
+  cancelAnimationFrame(frame);
+  toggle.hidden = reduce.matches;
+  toggle.textContent = paused ? "Play motion" : "Pause motion";
+  if (!moving()) { mx = my = px = py = 0; cards.forEach(c => c.classList.remove("reveal")); }
+  draw();
+  if (moving()) frame = requestAnimationFrame(t => { last = t; loop(t); });
+}
+toggle.onclick = () => { paused = !paused; sync(); };
+addEventListener("pointermove", e => {
+  if (moving() && e.pointerType === "mouse") { mx = e.clientX / W - .5; my = e.clientY / H - .5; }
+});
+addEventListener("resize", () => { setup(); draw(); });
+reduce.addEventListener("change", sync);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setup(); draw(); });
+setup(); sync();
+</script>
+</body>
+</html>
