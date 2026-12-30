@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Sakib Hossain | Manual SQA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06080b;--panel:#0b0f14;--ink:#eef4f6;--muted:#9fb0bb;--line:#1d2a33;--c:#22d3ee;--t:#5eead4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.big{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;margin:0 0 10px}
+h1{font-size:clamp(1.8rem,4.2vw,3.2rem)}h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:24px}h3{font-size:1rem}
+a{color:var(--c)}button,input,a{font:inherit}button{color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+nav,.flex{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.06em}
+nav .brand{margin-right:auto;color:var(--ink);font-size:1rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--t);margin-right:8px}
+.btn,nav a.btn{display:inline-block;background:var(--c);color:#031317;border:1px solid var(--c);border-radius:6px;padding:10px 18px;font-weight:600;text-decoration:none}
+.ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+.search{position:relative;margin-top:8px;display:flex;gap:8px}
+#q{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace}
+#results{position:absolute;top:110%;left:0;right:0;max-height:50vh;overflow:auto;background:var(--panel);border:1px solid var(--c);border-radius:6px;padding:6px}
+#results button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px}
+[hidden]{display:none!important}
+.hit{outline:2px solid var(--c);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:28px;align-items:center;padding:64px 0}
+.type{font-family:"JetBrains Mono",monospace;color:var(--t);min-height:3.3em}
+.badge{display:inline-block;border:1px solid #2d6a62;background:#0c2421;color:var(--t);border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:600;letter-spacing:.05em;margin-bottom:10px}
+.hud{width:100%;max-width:270px;aspect-ratio:1;margin:auto;border-radius:50%;border:2px dashed var(--c);padding:10px}
+.hud img,.hud div{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--panel);display:grid;place-items:center;font:800 3rem Unbounded,sans-serif}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
+.term p{margin:0;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#ff5f57}.term i+i{background:#febc2e}.term i+i+i{background:#28c840}
+pre{margin:0;padding:14px;height:230px;overflow:hidden;white-space:pre-wrap;font:13px/1.8 "JetBrains Mono",monospace;color:var(--t)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:14px}
+.card{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);transition:translate .2s,border-color .2s}
+button.card:hover,a.card:hover{translate:0 -4px;border-color:var(--c)}
+.card span{display:block;color:var(--muted)}.card .badge{display:inline-block;color:var(--t)}
+.big{display:block;color:var(--c);font-size:1.7rem}
+.marquee{overflow:hidden;margin:20px 0}.track{display:flex;gap:10px;width:max-content;animation:run 30s linear infinite}
+@keyframes run{to{translate:-50% 0}}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 14px;margin:0 4px 8px 0;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.two.even{grid-template-columns:1fr 1fr}
+.tab{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:12px 16px}
+.tab[aria-pressed=true]{border-color:var(--c);background:var(--panel)}
+.meter{height:7px;background:var(--line);border-radius:9px;margin:4px 0 14px}.meter b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),var(--t))}
+dialog{width:min(620px,94vw);max-height:85vh;background:var(--panel);color:var(--ink);border:1px solid var(--c);border-radius:12px;padding:24px}dialog::backdrop{background:#000c}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}
+.cross{position:fixed;pointer-events:none;z-index:8;background:var(--c);opacity:.25}
+#cx{top:0;bottom:0;left:0;width:1px}#cy{left:0;right:0;top:0;height:1px}
+#ring{top:0;left:0;width:26px;height:26px;margin:-13px;border:1px solid var(--c);border-radius:50%;background:none;opacity:.8;transition:scale .15s}
+.still .track{animation:none;flex-wrap:wrap;width:auto}.still .copy{display:none}.still *{transition:none!important}.still{scroll-behavior:auto}
+@media(max-width:860px){.hero,.two,.two.even{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand big" href="#top" style="display:inline"><i class="dot"></i><span id="brand"></span></a>
+    <a href="#projects">PROJECTS</a><a href="#experience">EXPERIENCE</a><a href="#blog">BLOG</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    <a class="btn" href="#contact">GET IN TOUCH</a>
+  </nav>
+  <div class="search" role="search">
+    <input id="q" type="search" autocomplete="off" aria-label="Search sections and content" placeholder="> search: wcag, sql, thesis (press /)">
+    <button type="button" class="ghost" id="motion">Pause motion</button>
+    <div id="results" hidden></div>
+  </div>
+</div></header>
+<main class="wrap" id="top"></main>
+<footer class="wrap" id="foot"></footer>
+<div class="cross" id="cx"></div><div class="cross" id="cy"></div><div class="cross" id="ring"></div>
+<dialog id="modal" aria-labelledby="mt"><h2 id="mt"></h2><div id="mb"></div><button type="button" class="ghost" id="close">Close</button></dialog>
+
+<script>
+/* ===== EDIT EVERYTHING HERE =====
+   Keep profile.jpg and cv.pdf beside this file. Empty "" links and phone stay hidden.
+   Cards are [title, badge, summary, popup details].
+   Skills are [name, label shown, bar width 0-100].
+================================== */
+const PORTFOLIO_DATA = {
+  name: "M. Sakib Hossain",
+  status: "Open to work",
+  intro: "Manual SQA Engineer and CSE Graduate, with a strong focus on disability accessibility.",
+  titles: ["Manual SQA Engineer", "Accessibility (WCAG) Tester", "HCI and Gen-AI Safety Researcher", "CSE Graduate"],
+  photo: "./profile.jpg", cv: "./cv.pdf",
+  linkedin: "", github: "", upwork: "", email: "", phone: "",
+  customNotes: [],
+  log: ["$ whoami", "> M. Sakib Hossain, manual SQA", "$ load test-plan --focus accessibility", "[check] keyboard navigation", "[check] screen reader labels", "[check] text zoom and contrast", "[check] error recovery", "$ echo demo log, not test results"],
+  metrics: [["1+ yr", "Manual SQA"], ["2024", "Best QA Performer"], ["3", "AI interfaces in thesis"], ["2026", "B.Sc. in CSE"]],
+  highlights: [["SM IT Solution", "2024–2025", "Manual SQA, Kushtia."], ["Rabindra Maitree University", "2026", "B.Sc. in CSE, English medium."], ["HCI and AI safety", "CURRENT", "Papers upcoming from my thesis."]],
+  pills: ["Functional", "Regression", "Smoke", "Sanity", "UI/UX", "UAT", "WCAG", "Jira", "Trello", "Postman", "SQL"],
+  featured: [
+    ["Gen-AI safety and accessibility thesis", "RESEARCH", "ChatGPT, Gemini and Claude from disability-user perspectives.", "Evaluating User Safety and Accessibility in Generative AI Interfaces for Users with Disabilities: A Manual SQA Testing Approach (2026). Papers upcoming."],
+    ["Manual SQA at SM IT Solution", "2024–2025", "Testing with a disability-accessibility focus.", "Functional, regression, smoke, sanity, UI/UX, UAT and WCAG testing. Best QA Performer 2024."],
+    ["First CSE Programming Contest", "LEADERSHIP", "Organiser, 2026.", "Organised the first ever CSE Programming Contest at Rabindra Maitree University."]],
+  secondary: [
+    ["Accessibility testing", "WCAG", "Disability-focused manual testing.", "A core strength: checking interfaces for barriers that affect users with disabilities."],
+    ["API and data checks", "TOOLS", "Postman and SQL.", "Tools used in my SQA work, alongside Jira and Trello."]],
+  personal: [
+    ["Captured Moments", "2020", "Wedding photography.", "Wedding photographer, focusing on composition and lighting."],
+    ["Kushtia Bicycle Stunterz", "SINCE 2016", "KBSZ events and stunts.", "Event organisation and bicycle stunts."]],
+  career: [
+    { org: "SM IT Solution", role: "Manual SQA Engineer", period: "2024–2025 (1+ yr)", points: ["Best QA Performer 2024", "Functional, regression, smoke, sanity, UI/UX, UAT and WCAG testing", "Jira, Trello, Postman and SQL", "Strong disability-focused testing"] },
+    { org: "Rabindra Maitree University", role: "Programming Contest Organiser", period: "2026", points: ["Organised the first ever CSE Programming Contest"] },
+    { org: "Captured Moments", role: "Wedding Photographer", period: "2020", points: ["Composition and lighting"] },
+    { org: "Kushtia Bicycle Stunterz", role: "Member", period: "Since 2016", points: ["Event organisation and stunts"] }],
+  writing: [
+    ["Automation", "PLANNED", "Notes on moving from manual to automated checks.", "Article not published yet."],
+    ["Performance", "PLANNED", "Notes on how slow interfaces affect users.", "Article not published yet."],
+    ["Accessibility", "PLANNED", "Testing Gen-AI interfaces with disabled users in mind.", "Article not published yet."]],
+  skills: [["Accessibility (WCAG)", "Core focus", 92], ["Manual testing", "Strong", 85], ["Jira and Trello", "Hands-on", 70], ["Postman", "Hands-on", 65], ["SQL", "Hands-on", 65]],
+  learning: ["Test automation", "Performance testing"],
+  bio: "I have studied computer science continuously from SSC and HSC to a B.Sc. in CSE. My future focus is computer science, SQA, and HCI and AI safety.",
+  credentials: ["B.Sc. in CSE, 2026", "4th Semester Merit Award", "Scouts First Prize, 2012", "Best QA Performer, 2024"]
+};
+
+/* ===== Page code ===== */
+const D = PORTFOLIO_DATA, $ = id => document.getElementById(id);
+function h(tag, props, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat().filter(Boolean)); return n; }
+const t = (tag, textContent, className = "") => h(tag, { textContent, className });
+const pills = a => h("div", {}, a.map(x => t("span", x, "pill")));
+const out = (text, href, props = {}) => h("a", { textContent: text, href, target: "_blank", rel: "noopener", ...props });
+let opener;
+function card(c) {
+  const [title, badge, summary, details] = c;
+  const b = h("button", { type: "button", className: "card", ariaHasPopup: "dialog" }, t("span", badge, "badge"), t("h3", title), t("span", summary));
+  b.onclick = () => { opener = b; $("mt").textContent = title; $("mb").replaceChildren(t("p", details || summary)); $("modal").showModal(); };
+  return b;
+}
+const grid = a => h("div", { className: "grid" }, a);
+const section = (id, title, ...kids) => { const s = h("section", { id }, t("h2", title), ...kids); $("top").append(s); return s; };
+
+/* Hero */
+const img = h("img", { alt: "Portrait of " + D.name });
+img.onerror = () => img.replaceWith(h("div", { textContent: "SH", role: "img", ariaLabel: D.name }));
+img.src = D.photo;
+const typed = h("p", { className: "type", ariaHidden: "true" }), log = h("pre", { ariaLabel: "Demo test log", role: "img" });
+$("top").append(h("div", { className: "hero" },
+  h("div", {}, t("span", D.status, "badge"), t("h1", D.name), typed, t("p", D.intro),
+    h("div", { className: "flex" }, h("a", { className: "btn", href: "#projects", textContent: "VIEW PROJECTS" }), out("DOWNLOAD CV", D.cv, { download: "M-Sakib-Hossain-CV.pdf", className: "ghost" }))),
+  h("div", { className: "hud" }, img),
+  h("div", { className: "term" }, h("p", {}, h("i"), h("i"), h("i"), "test.log"), log)));
+$("brand").textContent = D.name;
+
+/* Sections */
+const metricGrid = grid(D.metrics.map(([n, l]) => h("div", { className: "card" }, t("b", n, "big"), t("span", l))));
+const copy = pills(D.pills); copy.className = "copy"; copy.ariaHidden = "true";
+section("highlights", "At a glance", metricGrid, grid(D.highlights.map(([a, b, c]) => h("div", { className: "card" }, t("span", b, "badge"), t("h3", a), t("span", c)))),
+  h("div", { className: "marquee" }, h("div", { className: "track" }, pills(D.pills), copy)));
+section("projects", "Featured work", grid(D.featured.map(card)), grid(D.secondary.map(card)), t("h3", "Personal projects"), grid(D.personal.map(card)));
+
+const detail = h("div", { className: "card", ariaLive: "polite" });
+const tabs = D.career.map(c => h("button", { type: "button", className: "tab", textContent: c.org, onclick: () => pick(c) }));
+function pick(c) {
+  tabs.forEach((b, i) => b.ariaPressed = String(D.career[i] === c));
+  detail.replaceChildren(t("h3", c.role), t("span", c.org + ", " + c.period), h("ul", {}, c.points.map(p => t("li", p))));
+}
+section("experience", "Career", h("div", { className: "two" }, h("div", {}, tabs), detail));
+pick(D.career[0]);
+
+const writing = grid(D.writing.map(card));
+["#2dd4bf", "#f59e0b", "#a78bfa"].forEach((col, i) => { const c = writing.children[i]; if (c) { c.style.background = col + "1a"; c.style.borderTop = "3px solid " + col; } });
+section("blog", "Writing", writing);
+
+section("about", "About me", h("div", { className: "two even" },
+  h("div", {}, D.skills.map(([n, l, w]) => h("div", {}, t("span", n + ": " + l), h("div", { className: "meter" }, Object.assign(h("b"), { style: "width:" + w + "%" })))), t("h3", "LEARNING NEXT"), pills(D.learning)),
+  h("div", {}, t("p", D.bio), pills(D.credentials))));
+
+const contacts = [["LinkedIn", D.linkedin], ["GitHub", D.github], ["Upwork", D.upwork], ["Email", D.email && "mailto:" + D.email], ["Phone", D.phone && "tel:" + D.phone.replace(/\s/g, "")], ["View CV", D.cv]]
+  .filter(c => c[1]).map(([n, u]) => out(n, u, { className: "card" }));
+section("contact", "Contact", grid(contacts), ...D.customNotes.map(n => t("p", n)));
+$("foot").textContent = "© " + new Date().getFullYear() + " " + D.name;
+
+/* Search */
+const q = $("q"), results = $("results");
+const clearHits = () => document.querySelectorAll(".hit").forEach(n => n.classList.remove("hit"));
+function go(n) { results.hidden = true; clearHits(); n.classList.add("hit"); n.tabIndex = n.tabIndex < 0 ? -1 : n.tabIndex; n.scrollIntoView({ block: "center" }); n.focus({ preventScroll: true }); }
+q.oninput = q.onfocus = () => {
+  clearHits();
+  const term = q.value.trim().toLowerCase();
+  const nodes = [...document.querySelectorAll("main section, main .card, main .tab")];
+  const hits = term ? nodes.filter(n => {
+    const c = [...D.featured, ...D.secondary, ...D.personal, ...D.writing].find(c => n.querySelector("h3")?.textContent === c[0]);
+    return (n.textContent + " " + (c ? c[3] : "")).toLowerCase().includes(term);
+  }) : [];
+  hits.forEach(n => n.classList.add("hit"));
+  results.replaceChildren(...hits.map(n => h("button", { type: "button", textContent: (n.querySelector("h2,h3,.big") || n).textContent, onclick: () => go(n) })));
+  if (term && !hits.length) results.append(t("p", "No matches"));
+  results.hidden = !term;
+};
+document.querySelector(".search").onkeydown = e => {
+  if (e.key === "Escape") { e.preventDefault(); q.value = ""; results.hidden = true; clearHits(); }
+  if (e.key === "Enter" && e.target === q) { e.preventDefault(); results.querySelector("button")?.click(); }
+};
+addEventListener("pointerdown", e => { if (!e.target.closest(".search")) results.hidden = true; });
+addEventListener("keydown", e => { if (e.key === "/" && e.target !== q && !$("modal").open) { e.preventDefault(); q.focus(); } });
+
+/* Modal: Esc is native; Close is the only focusable control, so Tab stays on it */
+$("close").onclick = () => $("modal").close();
+$("modal").onkeydown = e => { if (e.key === "Tab") { e.preventDefault(); $("close").focus(); } };
+$("modal").onclose = () => opener?.focus();
+
+/* Motion */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)"), fine = matchMedia("(hover: hover) and (pointer: fine)");
+let paused = false, timer, logTimer, word = 0, len = 0, line = 0;
+const still = () => paused || reduce.matches;
+function type() {
+  const w = D.titles[word];
+  typed.textContent = "> " + w.slice(0, ++len) + "_";
+  const done = len >= w.length;
+  if (done) { len = 0; word = (word + 1) % D.titles.length; }
+  timer = setTimeout(type, done ? 1600 : 70);
+}
+function motion() {
+  clearTimeout(timer); clearInterval(logTimer);
+  document.documentElement.classList.toggle("still", still());
+  $("motion").hidden = reduce.matches;
+  $("motion").textContent = paused ? "Play motion" : "Pause motion";
+  ["cx", "cy", "ring"].forEach(i => $(i).hidden = true);
+  if (still()) { typed.textContent = D.titles.join(" / "); log.textContent = D.log.join("\n"); return; }
+  len = line = 0; log.textContent = ""; type();
+  logTimer = setInterval(() => { line = line % D.log.length + 1; log.textContent = D.log.slice(0, line).join("\n"); }, 900);
+}
+addEventListener("pointermove", e => {
+  if (still() || !fine.matches || e.pointerType !== "mouse") return;
+  ["cx", "cy", "ring"].forEach(i => $(i).hidden = false);
+  $("cx").style.translate = e.clientX + "px"; $("cy").style.translate = "0 " + e.clientY + "px";
+  $("ring").style.translate = e.clientX + "px " + e.clientY + "px";
+  $("ring").style.scale = e.target.closest("a,button") ? 1.8 : 1;
+});
+$("motion").onclick = () => { paused = !paused; motion(); };
+reduce.addEventListener("change", motion);
+motion();
+</script>
+</body>
+</html>
